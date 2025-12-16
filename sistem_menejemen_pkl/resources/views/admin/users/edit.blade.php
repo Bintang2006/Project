@@ -70,6 +70,18 @@
                             @error('role')<div class="error">{{ $message }}</div>@enderror
                         </div>
                         <div class="form-group">
+                            <label for="academic_year_id">Periode (Tahun Ajaran)</label>
+                            <select class="form-control" id="academic_year_id" name="academic_year_id">
+                                <option value="">- Pilih Periode -</option>
+                                @foreach($academicYears as $year)
+                                    <option value="{{ $year->id }}" @selected((string) old('academic_year_id', $user->academic_year_id) === (string) $year->id)>
+                                        {{ $year->name }} ({{ $year->start_date?->format('d/m/Y') }} - {{ $year->end_date?->format('d/m/Y') }})
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('academic_year_id')<div class="error">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="form-group">
                             <label for="is_active">Status</label>
                             <select class="form-control" id="is_active" name="is_active" required>
                                 <option value="1" @selected((string) old('is_active', $user->is_active ? '1' : '0') === '1')>Aktif</option>

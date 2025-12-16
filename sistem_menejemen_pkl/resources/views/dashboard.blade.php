@@ -131,12 +131,11 @@
 
     <div class="container">
         <div class="welcome-card">
-            <h2>Selamat Datang!</h2>
-            <p>Anda telah berhasil masuk ke sistem.</p>
+            <h2>Selamat Datang, {{ Auth::user()->full_name }}!</h2>
+            <p>Kelola aktivitas PKL Anda melalui ringkasan berikut.</p>
             
             <div class="user-details">
                 <p><strong>NIS:</strong> {{ Auth::user()->nis }}</p>
-                <p><strong>Nama Lengkap:</strong> {{ Auth::user()->full_name }}</p>
                 @if(Auth::user()->email)
                     <p><strong>Email:</strong> {{ Auth::user()->email }}</p>
                 @endif
@@ -146,6 +145,23 @@
                     </span>
                 </p>
             </div>
+
+            @if(isset($latestApplication))
+                <div class="user-details">
+                    <p><strong>Pengajuan Terakhir:</strong> {{ $latestApplication->company->name }} ({{ $latestApplication->academicYear->name }})</p>
+                    <p><strong>Status:</strong> {{ $latestApplication->status }}</p>
+                    @if($latestApplication->assessment)
+                        <p><strong>Nilai:</strong> {{ $latestApplication->assessment->score }}</p>
+                    @endif
+                    <p>
+                        <a href="{{ route('pkl.applications.show', $latestApplication) }}" style="color:#4f46e5; font-weight:600;">Lihat detail</a>
+                    </p>
+                </div>
+            @else
+                <div class="user-details">
+                    <p>Belum ada pengajuan PKL. <a href="{{ route('pkl.applications.create') }}" style="color:#4f46e5; font-weight:600;">Ajukan sekarang</a></p>
+                </div>
+            @endif
         </div>
     </div>
 </body>

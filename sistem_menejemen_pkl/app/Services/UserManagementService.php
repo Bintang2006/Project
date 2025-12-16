@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class UserManagementService
 {
@@ -19,8 +18,9 @@ class UserManagementService
             'nis' => $data['nis'],
             'full_name' => $data['full_name'],
             'email' => $data['email'] ?? null,
-            'password' => Hash::make($data['password']),
+            'password' => $data['password'],
             'role' => $data['role'],
+            'academic_year_id' => $data['academic_year_id'] ?? null,
             'is_active' => $data['is_active'],
         ]);
 
@@ -39,6 +39,7 @@ class UserManagementService
             'full_name' => $user->full_name,
             'email' => $user->email,
             'role' => $user->role,
+            'academic_year_id' => $user->academic_year_id,
             'is_active' => $user->is_active,
         ];
 
@@ -46,6 +47,7 @@ class UserManagementService
             'full_name' => $data['full_name'],
             'email' => $data['email'] ?? null,
             'role' => $data['role'],
+            'academic_year_id' => $data['academic_year_id'] ?? null,
             'is_active' => $data['is_active'],
         ]);
 
@@ -55,6 +57,7 @@ class UserManagementService
             'full_name' => $user->full_name,
             'email' => $user->email,
             'role' => $user->role,
+            'academic_year_id' => $user->academic_year_id,
             'is_active' => $user->is_active,
         ];
 
@@ -68,7 +71,7 @@ class UserManagementService
 
     public function resetPassword(Request $request, User $user, string $newPassword): void
     {
-        $user->password = Hash::make($newPassword);
+        $user->password = $newPassword;
         $user->save();
 
         $this->auditLogService->log($request, 'user.reset_password', User::class, $user->nis);

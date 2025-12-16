@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Http\Requests\Admin\ResetUserPasswordRequest;
+use App\Models\AcademicYear;
 use App\Models\User;
 use App\Services\UserManagementService;
 use Illuminate\Http\Request;
@@ -47,7 +48,11 @@ class UserController extends Controller
     {
         $this->authorize('create', User::class);
 
-        return view('admin.users.create');
+        $academicYears = AcademicYear::orderBy('start_date', 'desc')->get();
+
+        return view('admin.users.create', [
+            'academicYears' => $academicYears,
+        ]);
     }
 
     public function store(StoreUserRequest $request, UserManagementService $service)
@@ -65,8 +70,11 @@ class UserController extends Controller
     {
         $this->authorize('update', $user);
 
+        $academicYears = AcademicYear::orderBy('start_date', 'desc')->get();
+
         return view('admin.users.edit', [
             'user' => $user,
+            'academicYears' => $academicYears,
         ]);
     }
 

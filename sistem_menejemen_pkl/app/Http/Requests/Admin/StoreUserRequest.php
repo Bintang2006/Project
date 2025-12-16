@@ -19,6 +19,7 @@ class StoreUserRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'max:255'],
             'role' => ['required', 'in:admin,user'],
+            'academic_year_id' => ['nullable', 'exists:academic_years,id'],
             'is_active' => ['required', 'boolean'],
         ];
     }

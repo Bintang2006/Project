@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\PklApplication;
 
 class User extends Authenticatable
 {
@@ -42,6 +44,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'academic_year_id',
         'is_active',
     ];
 
@@ -81,5 +84,15 @@ class User extends Authenticatable
     public function getRouteKeyName(): string
     {
         return 'nis';
+    }
+
+    public function pklApplications(): HasMany
+    {
+        return $this->hasMany(PklApplication::class, 'user_nis', 'nis');
+    }
+
+    public function academicYear()
+    {
+        return $this->belongsTo(AcademicYear::class);
     }
 }

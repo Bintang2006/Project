@@ -19,6 +19,7 @@ class UpdateUserRequest extends FormRequest
             'full_name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255', 'unique:users,email,' . $nis . ',nis'],
             'role' => ['required', 'in:admin,user'],
+            'academic_year_id' => ['nullable', 'exists:academic_years,id'],
             'is_active' => ['required', 'boolean'],
         ];
     }
